@@ -1,0 +1,20 @@
+# Shoulder Surfing Guard - install ONLY on Python 3.10 or 3.11.
+# streamlit is pinned to 1.60.0 on purpose: it is the LAST version that
+# works with mediapipe 0.10.14. streamlit >= 1.61 requires
+# protobuf >= 5.26.1 while mediapipe 0.10.14 requires protobuf < 5,
+# so any newer streamlit makes the whole install fail
+# (ResolutionImpossible). streamlit >= 1.66 also needs Python >= 3.11,
+# which breaks the install on Python 3.10. All other pins below were
+# verified to exist on PyPI on 2026-12-02.
+streamlit==1.60.0
+opencv-python==4.10.0.84
+pillow==10.4.0
+numpy<2
+pandas==2.2.2
+mediapipe==0.10.14
+ultralytics==8.4.225
+# NOTE: ultralytics pulls torch (several hundred MB, CUDA wheels on
+# Linux). On a CPU-only / Windows laptop that is expected on first
+# install; do not interrupt it. yolov8n.pt is NOT in the zip (it is a
+# ~6 MB model file): put it next to main.py, or let YOLO download it
+# on first phone detection (needs internet).
